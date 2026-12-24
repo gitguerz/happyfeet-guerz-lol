@@ -20,12 +20,12 @@
   <!-- Opens the connection to Google Fonts early so fonts load faster -->
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <!-- Same, for the server that sends the font files -->
-  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Lora:wght@400;600&family=Inter:wght@400;600;700&display=swap">
+  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Zen+Maru+Gothic:wght@500;700&family=Lora:wght@400;600&family=Inter:wght@400;600;700&display=swap">
   <!-- Loads two fonts: Lora for headings, Inter for body text -->
-  <link rel="stylesheet" href="styles.css">
+  <link rel="stylesheet" href="styles.css?v=2">
   <!-- Loads all the site's styles from one shared file -->
 </head>
-<body>
+<body class="happyfeet">
   <!-- Body holds everything people see -->
 
   <a class="skip-link" href="#main">Skip to content</a>
@@ -266,6 +266,14 @@
       </div>
     </section>
   </main>
+
+  <nav class="action-bar" aria-label="Quick actions">
+    <!-- Bar pinned to the bottom of phone screens -->
+    <a class="action-main" href="tel:+18459234770">Call to book</a>
+    <!-- Starts a phone call -->
+    <a href="https://www.google.com/maps/dir/?api=1&amp;destination=375+Windsor+Hwy+100+New+Windsor+NY+12553">Directions</a>
+    <!-- Opens directions in Maps -->
+  </nav>
 
   <footer class="site-footer wrap">
     <!-- Small print at the bottom -->

@@ -157,3 +157,51 @@ h3 { font-family: var(--body); font-weight: 700; letter-spacing: 0; } /* card he
 /* ===== Service list tweaks ===== */
 .svc-desc { display: block; flex-basis: 100%; color: var(--soft); font-size: 0.95rem; margin-top: 4px; } /* one-line description under each service */
 .price-list li { flex-wrap: wrap; } /* lets the description drop to its own line */
+
+/* ===== Happy Feet's own look: an evening wind-down, open late ===== */
+.happyfeet { --dusk: #23264A; --dusk-2: #2F3360; --mist: #ECE8F4; --lamp: #F0A36E; --plum: #6E4A7E; --round: 'Zen Maru Gothic', 'Lora', sans-serif; background: var(--mist); } /* dusk indigo, lavender mist, warm lamp light, plum */
+.happyfeet .site-header, .happyfeet .prices, .happyfeet .visit { background-color: var(--dusk); } /* dark bands turn to evening indigo */
+.happyfeet .flag-stripe { height: 6px; background: linear-gradient(90deg, var(--lamp), var(--plum)); } /* lamp-to-plum glow under the header */
+.happyfeet h1, .happyfeet h2, .happyfeet h3 { font-family: var(--round); letter-spacing: 0; } /* soft, rounded letters that feel unhurried */
+.happyfeet .hero h1 { font-weight: 700; font-size: clamp(2.8rem, 6.5vw, 5rem); line-height: 1.12; } /* calm headline with room between the lines */
+.happyfeet h2 { font-weight: 700; } /* section headings */
+.happyfeet .eyebrow { text-transform: none; letter-spacing: 0; font-size: 1rem; color: var(--plum); } /* plain small label in plum */
+.happyfeet .eyebrow-light { color: var(--lamp); } /* lamp color on the indigo */
+
+/* Lamp-light buttons with dark text, so the contrast stays strong */
+.happyfeet .btn-primary { background: var(--lamp); color: var(--dusk); box-shadow: 0 10px 28px rgba(240, 163, 110, 0.35); } /* glowing apricot button */
+.happyfeet .btn-primary:hover { background: #F5B585; color: var(--dusk); } /* a touch lighter on hover */
+
+/* Quiet cards: no borders, just soft white on the mist */
+.happyfeet .service-card, .happyfeet .fact, .happyfeet .review { border: 0; background: #FBFAFD; box-shadow: none; } /* plain soft panels */
+.happyfeet .service-card:hover { transform: none; } /* no hover lift; nothing here should jump */
+
+/* The services stack like river stones, each one a slightly different shape */
+.happyfeet .price-list { display: flex; flex-direction: column; gap: 14px; } /* stones stack down the column */
+.happyfeet .price-list li { border: 0; padding: 22px 30px; background: var(--dusk-2); border-radius: 58% 42% 52% 48% / 55% 48% 52% 45%; max-width: 30rem; } /* first stone shape */
+.happyfeet .price-list li:nth-child(2) { margin-left: 8%; border-radius: 45% 55% 40% 60% / 50% 60% 40% 50%; background: #393E72; } /* second stone, nudged right */
+.happyfeet .price-list li:nth-child(3) { margin-left: 2%; border-radius: 52% 48% 60% 40% / 45% 55% 45% 55%; } /* third stone, back to the left */
+.happyfeet .price-list li:nth-child(4) { margin-left: 11%; border-radius: 40% 60% 48% 52% / 60% 45% 55% 40%; background: #393E72; } /* top stone, furthest right */
+.happyfeet .price-list .name { font-family: var(--round); font-weight: 700; font-size: 1.25rem; } /* service name in the rounded face */
+.happyfeet .svc-desc { color: #C9C6E2; } /* soft lavender description */
+.happyfeet .cut-img { border-radius: 48% 52% 45% 55% / 40% 42% 58% 60%; box-shadow: none; } /* the stones photo gets a pebble shape too */
+
+/* Steps stay numbered, since a visit really happens in order */
+.happyfeet .steps li { border: 0; background: #FBFAFD; } /* soft step panels */
+.happyfeet .steps li::before { background: var(--plum); } /* plum number disc */
+.happyfeet .review::before { color: var(--lamp); } /* lamp-colored stars */
+.happyfeet .hours-table { background: var(--dusk-2); } /* hours card a shade lighter than the band */
+
+/* ===== Phone action bar ===== */
+.action-bar { display: none; } /* hidden on bigger screens */
+@media (max-width: 640px) {
+  .happyfeet .action-bar { display: grid; grid-template-columns: 1.4fr 1fr; gap: 8px; position: fixed; left: 12px; right: 12px; bottom: 12px; z-index: 15; } /* two soft buttons floating near the bottom */
+  .happyfeet .action-bar a { padding: 15px 8px; border-radius: 999px; text-align: center; font-weight: 700; text-decoration: none; color: #fff; background: var(--dusk); box-shadow: 0 10px 24px rgba(35, 38, 74, 0.35); } /* indigo Directions button */
+  .happyfeet .action-bar .action-main { background: var(--lamp); color: var(--dusk); } /* apricot Call button */
+  .happyfeet { padding-bottom: 84px; } /* room so the buttons never cover the footer */
+  .happyfeet .hero .btn-row { display: none; } /* the bottom buttons already cover these */
+  .happyfeet .price-list li:nth-child(n) { margin-left: 0; } /* stones line up on narrow screens */
+}
+.happyfeet .hero-shade { background: linear-gradient(90deg, rgba(35, 38, 74, 0.9) 0%, rgba(35, 38, 74, 0.5) 50%, rgba(35, 38, 74, 0.05) 80%), linear-gradient(0deg, rgba(35, 38, 74, 0.85) 0%, rgba(35, 38, 74, 0) 45%); } /* the photo fades into evening indigo, not green */
+@media (max-width: 640px) { .happyfeet .hero-shade { background: linear-gradient(0deg, rgba(35, 38, 74, 0.96) 0%, rgba(35, 38, 74, 0.7) 50%, rgba(35, 38, 74, 0.1) 100%); } } /* one bottom-up fade on phones */
+.happyfeet .logo span { color: var(--lamp); } /* "Massage Spa" glows in lamp color under the name */
