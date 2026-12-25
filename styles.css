@@ -107,3 +107,10 @@ h2 { font-size: clamp(34px, 4.6vw, 58px); letter-spacing: -.01em; } /* section h
   .cards, .pebbles { grid-template-columns: 1fr 1fr; }         /* two across */
   .visit { grid-template-columns: 1fr; }                       /* one column */
 }
+
+/* ---------- accessibility ---------- */
+:focus-visible { outline: 3px solid #111 !important; outline-offset: 3px !important; box-shadow: 0 0 0 3px #fff !important; } /* a two-tone ring, visible on light and dark */
+main:focus { outline: none !important; box-shadow: none !important; } /* the skip link lands here without boxing the page */
+html { scroll-padding-top: 6.5rem; }                          /* the sticky header never covers what has focus */
+.skip { position: absolute; left: -999px; top: 8px; z-index: 60; padding: 12px 16px; background: #111; color: #fff; font-weight: 700; } /* tucked away */
+.skip:focus { left: 8px; }                                    /* slides in for keyboards */

@@ -58,7 +58,7 @@ function press(ux, uy, amount) {                                     // warm a s
   if (pressed[z] > 2.2 && !chips[z].classList.contains('on')) chips[z].classList.add('on'); // zone done: tick it off
   if (z !== lastZone) { lastZone = z; labelAt = performance.now(); } // show its name
   if (!done && Object.keys(ZONES).every(k => (pressed[k] || 0) > 2.2)) { done = true; hint.textContent = 'Every zone, done. Now picture an hour of that, real hands, warm room.'; } // the payoff
-  else if (!done) hint.textContent = `${ZONES[z]}. Keep going.`;     // where you are
+  else if (!done && hint.textContent !== `${ZONES[z]}. Keep going.`) hint.textContent = `${ZONES[z]}. Keep going.`;     // where you are
 }
 function pointerUnits(e) { const r = canvas.getBoundingClientRect(); return toUnits(e.clientX - r.left, e.clientY - r.top); } // event to drawing units
 canvas.addEventListener('pointerdown', e => { canvas.setPointerCapture(e.pointerId); pressing = true; pointer = pointerUnits(e); press(...pointer, .5); }); // thumb down
@@ -131,10 +131,10 @@ handBtn.addEventListener('click', async () => {                      // "Use my 
       const files = await vision.FilesetResolver.forVisionTasks('https://cdn.jsdelivr.net/npm/@mediapipe/tasks-vision@0.10.14/wasm'); // its engine
       landmarker = await vision.HandLandmarker.createFromOptions(files, { baseOptions: { modelAssetPath: 'https://storage.googleapis.com/mediapipe-models/hand_landmarker/hand_landmarker/float16/1/hand_landmarker.task', delegate: 'GPU' }, runningMode: 'VIDEO', numHands: 1 }); // one hand
     }
-    camOn = true; handBtn.setAttribute('aria-pressed', 'true'); handBtn.textContent = 'Camera off'; // on
+    camOn = true; handBtn.textContent = 'Turn camera off'; // on
     hint.textContent = 'Give a thumbs-up and move it over the foot.'; // new instruction
     watch(video);                                                    // start watching
-  } catch (err) { handBtn.textContent = 'Camera unavailable'; }      // no camera or no permission
+  } catch (err) { handBtn.textContent = 'Camera unavailable'; hint.textContent = 'No camera here. The mouse, a finger or the buttons all work.'; }      // no camera or no permission
 });
 function watch(video) {                                              // follow the thumb tip
   if (!camOn) return;
@@ -147,7 +147,7 @@ function watch(video) {                                              // follow t
 function stopCam() {                                                 // camera off
   camOn = false; pressing = false; pointer = null; const v = document.getElementById('cam');
   if (v.srcObject) v.srcObject.getTracks().forEach(t => t.stop());   // release the camera
-  v.srcObject = null; handBtn.setAttribute('aria-pressed', 'false'); handBtn.textContent = 'Use my thumb'; // back to start
+  v.srcObject = null; handBtn.textContent = 'Use my thumb'; // back to start
 }
 
 // ---------- loop ----------

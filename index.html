@@ -3,30 +3,39 @@
 <head>
   <meta charset="utf-8">                                                       <!-- text encoding -->
   <meta name="viewport" content="width=device-width, initial-scale=1">         <!-- fit phones -->
-  <title>Happy Feet, New Windsor NY | Concept by Guerz</title>                 <!-- tab title -->
-  <meta name="description" content="Concept homepage for Happy Feet, a foot massage and reflexology spa at 375 Windsor Hwy in New Windsor, NY. Open until 9 PM, six days a week. 4.9 stars from 47 Google reviews."> <!-- search snippet -->
+  <title>Happy Feet | Foot Massage &amp; Reflexology in New Windsor, NY (concept by Guerz)</title>                 <!-- tab title -->
+  <meta name="description" content="Foot massage and reflexology at 375 Windsor Hwy, Suite 100, New Windsor, NY. Open until 9 PM, six days a week. Call 845-923-4770 to book."> <!-- search snippet -->
   <meta name="robots" content="noindex">                                       <!-- a concept, keep it out of search -->
   <link rel="preconnect" href="https://fonts.googleapis.com">                  <!-- warm up the font server -->
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>         <!-- and its file server -->
   <link href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,500;12..96,700&family=Public+Sans:wght@400;700&display=swap" rel="stylesheet"> <!-- soft grotesque for headings, Public Sans to read -->
-  <link rel="stylesheet" href="styles.css?v=20261225a">                        <!-- all the styles, date-stamped so browsers fetch the new file -->
+  <link rel="stylesheet" href="styles.css?v=20261225c">                        <!-- all the styles, date-stamped so browsers fetch the new file -->
   <script type="application/ld+json">
   {
     "@context": "https://schema.org",
     "@type": "DaySpa",
-    "name": "Happy Feet",
+    "name": "Happy Feet", "description": "Foot massage and reflexology at 375 Windsor Hwy, Suite 100, New Windsor, NY. Open until 9 PM, six days a week. Call 845-923-4770 to book.", "image": "https://happyfeet.guerz.lol/images/og.jpg", "url": "https://happyfeet.guerz.lol/",
     "telephone": "+1-845-923-4770",
     "address": { "@type": "PostalAddress", "streetAddress": "375 Windsor Hwy, Suite 100", "addressLocality": "New Windsor", "addressRegion": "NY", "postalCode": "12553", "addressCountry": "US" },
     "geo": { "@type": "GeoCoordinates", "latitude": 41.4586394, "longitude": -74.0542554 },
     "openingHoursSpecification": [
       { "@type": "OpeningHoursSpecification", "dayOfWeek": ["Monday", "Wednesday", "Thursday", "Friday", "Saturday", "Sunday"], "opens": "10:00", "closes": "21:00" }
-    ],
-    "aggregateRating": { "@type": "AggregateRating", "ratingValue": 4.9, "reviewCount": 47 }
+    ]
   }
   </script> <!-- facts for search engines and maps -->
+  <link rel="canonical" href="https://happyfeet.guerz.lol/">                          <!-- the one true address of this page -->
+  <meta property="og:type" content="website">                  <!-- link previews: what this is -->
+  <meta property="og:title" content="Happy Feet | Foot Massage &amp; Reflexology in New Windsor, NY (concept by Guerz)"> <!-- link previews: headline -->
+  <meta property="og:description" content="Foot massage and reflexology at 375 Windsor Hwy, Suite 100, New Windsor, NY. Open until 9 PM, six days a week. Call 845-923-4770 to book."> <!-- link previews: blurb -->
+  <meta property="og:url" content="https://happyfeet.guerz.lol/">                     <!-- link previews: address -->
+  <meta property="og:locale" content="en_US">                  <!-- link previews: language -->
+  <meta property="og:image" content="https://happyfeet.guerz.lol/images/og.jpg"> <!-- link previews: picture -->
+  <meta property="og:image:alt" content="A reflexology chart of a foot"> <!-- and its description -->
+  <meta name="twitter:card" content="summary_large_image">     <!-- big picture on X -->
 </head>
 <body>
-  <p class="concept">Concept homepage by <a href="https://guerz.lol/websites.html">Guerz</a>. Not Happy Feet's official site. The foot chart is drawn in code.</p> <!-- honest banner -->
+  <a class="skip" href="#main">Skip to content</a>                                     <!-- keyboard shortcut past the header -->
+  <aside aria-label="About this concept"><p class="concept">Concept homepage by <a href="https://guerz.lol/websites.html">Guerz</a>. Not Happy Feet's official site. The foot chart is drawn in code.</p></aside> <!-- honest banner -->
 
   <header class="top">
     <a class="brand" href="#main">Happy Feet</a>                                    <!-- name -->
@@ -39,12 +48,12 @@
     <a class="btn btn-amber" href="tel:+18459234770">Call 845-923-4770</a>          <!-- phone -->
   </header>
 
-  <main id="main">
+  <main id="main" tabindex="-1">
     <!-- HERO: press a reflexology chart with your thumb -->
     <section class="hero" aria-labelledby="hero-title">
       <div class="hero-copy">
         <h1 id="hero-title">Press here. <span>Breathe out.</span></h1>              <!-- the headline -->
-        <p class="hint" id="hint">Press and drag your thumb across the sole.</p>   <!-- what to do -->
+        <p class="hint" id="hint" role="status">Press and drag your thumb across the sole.</p>   <!-- what to do -->
         <div class="hero-actions">
           <button type="button" class="btn btn-soft" id="auto">Work it for me</button> <!-- does it for you -->
           <button type="button" class="btn btn-soft" id="hand-on">Use my thumb</button> <!-- camera -->
@@ -56,7 +65,7 @@
         <p class="lede">Foot massage and reflexology on Windsor Highway, open until 9 PM six days a week. Tell them where it hurts and that's where the hour goes.</p>
         <p class="privacy">The camera stays on your device. Nothing is recorded or uploaded.</p> <!-- privacy promise -->
       </div>
-      <canvas id="foot" aria-label="A reflexology chart of the sole of a foot. Press and drag across it; each zone lights up warm where you press."></canvas> <!-- the chart -->
+      <canvas role="img" id="foot" aria-label="A reflexology chart of the sole of a foot. Press and drag across it; each zone lights up warm where you press."></canvas> <!-- the chart -->
     </section>
 
     <!-- THE RESETS -->
@@ -97,13 +106,13 @@
       </div>
       <table class="week">                                                              <!-- hours; today gets highlighted -->
         <caption>Hours</caption>
-        <tr data-days="1"><th>Monday</th><td>10 AM to 9 PM</td></tr>
-        <tr data-days="2"><th>Tuesday</th><td>Closed</td></tr>
-        <tr data-days="3"><th>Wednesday</th><td>10 AM to 9 PM</td></tr>
-        <tr data-days="4"><th>Thursday</th><td>10 AM to 9 PM</td></tr>
-        <tr data-days="5"><th>Friday</th><td>10 AM to 9 PM</td></tr>
-        <tr data-days="6"><th>Saturday</th><td>10 AM to 9 PM</td></tr>
-        <tr data-days="0"><th>Sunday</th><td>10 AM to 9 PM</td></tr>
+        <tr data-days="1"><th scope="row">Monday</th><td>10 AM to 9 PM</td></tr>
+        <tr data-days="2"><th scope="row">Tuesday</th><td>Closed</td></tr>
+        <tr data-days="3"><th scope="row">Wednesday</th><td>10 AM to 9 PM</td></tr>
+        <tr data-days="4"><th scope="row">Thursday</th><td>10 AM to 9 PM</td></tr>
+        <tr data-days="5"><th scope="row">Friday</th><td>10 AM to 9 PM</td></tr>
+        <tr data-days="6"><th scope="row">Saturday</th><td>10 AM to 9 PM</td></tr>
+        <tr data-days="0"><th scope="row">Sunday</th><td>10 AM to 9 PM</td></tr>
       </table>
       <iframe class="map" title="Map to Happy Feet" loading="lazy" src="https://www.google.com/maps?q=Happy+Feet,+375+Windsor+Hwy,+New+Windsor,+NY&amp;output=embed"></iframe> <!-- map -->
     </section>
@@ -114,7 +123,7 @@
     <p>Concept by <a href="https://guerz.lol/websites.html">Guerz</a>, December 2026. Thumb tracking runs on your device.</p>
   </footer>
 
-  <video id="cam" playsinline muted hidden></video>                                  <!-- camera feed for thumb mode, never shown -->
-  <script src="js/foot.js?v=20261225a"></script>                                    <!-- the chart, the open badge -->
+  <video id="cam" playsinline muted hidden aria-hidden="true" tabindex="-1"></video>                                  <!-- camera feed for thumb mode, never shown -->
+  <script src="js/foot.js?v=20261225c"></script>                                    <!-- the chart, the open badge -->
 </body>
 </html>
